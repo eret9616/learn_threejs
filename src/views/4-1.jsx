@@ -112,14 +112,25 @@ const Page = () => {
         );
       },
       createObjects() {
-        const boxGeometry = new THREE.CylinderGeometry(2, 2, 2);
+        const geometry = new THREE.CylinderGeometry(2, 2, 2);
         const material = new THREE.MeshLambertMaterial({
-          //   color: 0x1890ff,
+          map: this.texture,
+          transparent: true,
+          opacity: 0.5,
+          wireframe: true,
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        this.mesh = mesh;
+        mesh.position.x = -1.5;
+
+        const boxGeometry = new THREE.BoxGeometry(2, 2, 2);
+        const boxMaterial = new THREE.MeshBasicMaterial({
           map: this.texture,
         });
-        const mesh = new THREE.Mesh(boxGeometry, material);
-        this.mesh = mesh;
-        this.scene.add(mesh);
+        const box = new THREE.Mesh(boxGeometry, boxMaterial);
+
+        box.position.x = 2;
+        this.scene.add(mesh, box);
       },
       createCamera() {
         const pCamera = new THREE.PerspectiveCamera(
@@ -129,7 +140,7 @@ const Page = () => {
           1000
         );
 
-        pCamera.position.set(0, 1, 2); // x,y,z
+        pCamera.position.set(0, 1, 3); // x,y,z
         pCamera.lookAt(this.scene.position);
         this.scene.add(pCamera);
         this.camera = pCamera;
