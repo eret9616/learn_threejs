@@ -34,18 +34,10 @@ const Page = () => {
         dirLight.position.set(0, 1, 2);
         dirLight.castShadow = true;
         const dirHelper = new THREE.DirectionalLightHelper(dirLight, 3);
-        const pointLight = new THREE.PointLight(0xf3ae3d, 0.8);
-        const pointLight2 = new THREE.PointLight(0xa1fc8f, 0.8);
 
         this.dirHelper = dirHelper;
         this.dirLight = dirLight;
-        this.scene.add(
-          ambientLight,
-          dirLight,
-          dirHelper,
-          pointLight,
-          pointLight2
-        );
+        this.scene.add(ambientLight, dirLight, dirHelper);
       },
       loadTextures() {
         // const img = new Image()
