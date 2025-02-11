@@ -30,18 +30,15 @@ const Page = () => {
         this.scene.add(ambientLight, directionalLight);
       },
       createGeometry(numbers) {
-       const geometry = new THREE.BufferGeometry()
-       const positions = new Float32Array(numbers * 3)
-       const colors = new Float32Array(numbers * 3)
-      
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(numbers * 3);
+        const colors = new Float32Array(numbers * 3);
 
-       const size = new Float32Array(numbers)
-       const opacity = new Float32Array(numbers)
+        const size = new Float32Array(numbers);
+        const opacity = new Float32Array(numbers);
 
-      
-      
-       // 创建numbers个顶点
-       for(let i = 0; i < numbers; i++) {
+        // 创建numbers个顶点
+        for (let i = 0; i < numbers; i++) {
           const x = Math.random();
           const y = Math.random();
           const z = Math.random();
@@ -53,9 +50,8 @@ const Page = () => {
           colors[i * 3 + 1] = y;
           colors[i * 3 + 2] = z;
 
-
-          size[i] = Math.random()
-          opacity[i] = Math.random()
+          size[i] = Math.random();
+          opacity[i] = Math.random();
         }
 
         geometry.setAttribute(
@@ -67,7 +63,6 @@ const Page = () => {
         geometry.setAttribute('alpha', new THREE.BufferAttribute(opacity, 1));
         geometry.computeBoundingSphere();
         return geometry;
-
       },
       createObjects(numbers) {
         const material = new THREE.ShaderMaterial({
@@ -76,10 +71,7 @@ const Page = () => {
           transparent: true,
           vertexColors: true,
         });
-        const point = new THREE.Points(
-          this.createGeometry(numbers),
-          material
-        );
+        const point = new THREE.Points(this.createGeometry(numbers), material);
         this.point = point;
         this.scene.add(point);
       },
@@ -108,26 +100,32 @@ const Page = () => {
         this.scene.add(watcherCamera);
         this.camera = watcherCamera; // 覆盖camera
       },
-      params:{
-        particles:10000,
-        vertexColors:true,
+      params: {
+        particles: 10000,
+        vertexColors: true,
       },
       datGui() {
         const _this = this;
         const gui = new dat.GUI({ width: 200 });
-        gui.add(_this.params, 'vertexColors').name('顶点颜色').onChange((value)=>{
-          _this.point.material.vertexColors = value;
-          _this.point.material.needsUpdate = true;
-        });
-        gui.add(_this.params, 'particles', 1, 500000, 1).name('粒子数量').onChange((value)=>{
-          // 先销毁旧的粒子 
-          const point = _this.scene.children.find(child => child.isPoints);
-          if(point){
-            point.removeFromParent();
-          }
-          // 重新创建粒子
-          _this.createObjects(value);
-        });
+        gui
+          .add(_this.params, 'vertexColors')
+          .name('顶点颜色')
+          .onChange((value) => {
+            _this.point.material.vertexColors = value;
+            _this.point.material.needsUpdate = true;
+          });
+        gui
+          .add(_this.params, 'particles', 1, 500000, 1)
+          .name('粒子数量')
+          .onChange((value) => {
+            // 先销毁旧的粒子
+            const point = _this.scene.children.find((child) => child.isPoints);
+            if (point) {
+              point.removeFromParent();
+            }
+            // 重新创建粒子
+            _this.createObjects(value);
+          });
       },
       helpers() {
         // const cameraHelper = new THREE.CameraHelper(this.pCamera);
@@ -135,7 +133,7 @@ const Page = () => {
         // 创建辅助平面
         const gridHelper = new THREE.GridHelper();
         this.scene.add(gridHelper);
-        // this.cameraHelper = cameraHelper;
+        // this.cameraHelper = cbeameraHelper;
       },
       render() {
         // 创建渲染器
@@ -160,10 +158,10 @@ const Page = () => {
       },
       clock: new THREE.Clock(),
       tick() {
-        const point = this.scene.children.find(child => child.isPoints);
-        if(point){
-          point.rotation.x += 0.01 /3;
-          point.rotation.y += 0.01/3;
+        const point = this.scene.children.find((child) => child.isPoints);
+        if (point) {
+          point.rotation.x += 0.01 / 3;
+          point.rotation.y += 0.01 / 3;
         }
 
         // this.point.rotation.z += 0.01;
