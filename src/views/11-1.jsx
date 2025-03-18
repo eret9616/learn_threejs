@@ -57,6 +57,11 @@ const Page = () => {
             console.log(gltf)
             gltf.scene.scale.set(0.05,0.05,0.05)
             // gltf.scene.position.y = -10
+
+            gltf.scene.traverse(obj=>{
+              console.log(obj.name)
+              // if(obj.name === '')
+            })
             
             this.scene.add(gltf.scene)
           },
